@@ -1,0 +1,20 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: mindvault-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: mindvault
+      POSTGRES_USER: mindvault
+      POSTGRES_PASSWORD: mindvault_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - mindvault_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mindvault -d mindvault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  mindvault_pgdata:
